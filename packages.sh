@@ -156,6 +156,8 @@ if [[ "${OSTYPE:-}" == "darwin"* ]]; then
         echo "302584613"
         # Menu World Time
         # echo "1446377255"
+        # Paprika Recipe Manager 4
+        echo "1303222628"
         # ----- Safari Extensions -----
         # 1Password for Safari
         echo "1569813296"

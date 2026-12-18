@@ -13,6 +13,7 @@ home/.agent-deck/*
 home/.claude/*
 !home/.claude/hooks
 !home/.claude/skills
+home/.claude/skills/.trash
 home/.claude/skills/githuman
 home/.claude/skills/synced
 !home/.claude/*.md
