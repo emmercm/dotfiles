@@ -59,7 +59,7 @@ function link() {
         # Restore existing directory files
         if [[ -n "${backup}" && -d "${backup}" ]]; then
             echo -e "\033[34mRestoring:\033[0m ${backup}/* -> ${link}/"
-            cp -r "${backup}/." "${link}/"
+            cp -R "${backup}/." "${link}/"
         fi
     done
 

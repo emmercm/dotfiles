@@ -32,6 +32,7 @@ Always execute tasks in this order:
 
 - Always use the `writing-pull-requests` skill when creating pull requests
 - Always create new pull requests as drafts; existing pull requests should be left alone
+- Always check if the pull request's title or description has changed before overwriting it; do not overwrite changes made by humans
 
 ## Superpowers
 

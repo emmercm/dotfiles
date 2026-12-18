@@ -16,17 +16,17 @@ if [[ "${OSTYPE:-}" == "darwin"* ]]; then
         # WARN: installed applications aren't enumerated immediately, `mas list` may return nothing
     else
         # If there are no installed applications, it could be because a newer OS version needs a newer version of 'mas'
-        mas list | grep -Eq '^[0-9]+  ' || brew upgrade --yes mas
+        grep -Eq '^[0-9]+  ' < <(mas list) || brew upgrade --yes mas
     fi
 
     # Update Xcode & Command Line Tools (some Homebrew packages require it)
-    if mas outdated | grep -q 497799835; then
+    if grep -q 497799835 < <(mas outdated); then
         if ! sudo -n true &> /dev/null; then
             echo -e "\033[33mWARN:\033[0m you may be asked for your password to run 'mas upgrade'"
         fi
         mas upgrade 497799835
     fi
-    if softwareupdate --list | grep -q "Label: Command Line Tools"; then
+    if grep -q "Label: Command Line Tools" < <(softwareupdate --list); then
         if ! sudo -n true &> /dev/null; then
             echo -e "\033[33mWARN:\033[0m you may be asked for your password to run 'xcode-select --install' or 'softwareupdate --install'"
         fi
@@ -156,12 +156,14 @@ if [[ "${OSTYPE:-}" == "darwin"* ]]; then
         echo "302584613"
         # Menu World Time
         # echo "1446377255"
+        # Paprika Recipe Manager 4
+        echo "1303222628"
         # ----- Safari Extensions -----
         # 1Password for Safari
         echo "1569813296"
         # Grammarly for Safari
         echo "1462114288"
     ); do
-        echo "${mas_list}" | grep -Eq "^${app_id} " || mas install "${app_id}"
+        grep -Eq "^${app_id} " <<< "${mas_list}" || mas install "${app_id}"
     done
 fi

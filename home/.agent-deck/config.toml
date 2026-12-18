@@ -65,5 +65,6 @@ theme = "system"
   auto_trust_folders = true
 
 [ui]
+  preview_pct = 65
   new_session_enter_advances = false
 
