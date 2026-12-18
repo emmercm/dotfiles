@@ -108,7 +108,7 @@ if [[ "${OSTYPE:-}" == "darwin"* ]]; then
     # Disable Spotlight indexing on external volumes
     while read -r volume; do
         [[ -z "${volume}" ]] && continue
-        if mdutil -s "${volume}" | grep -xq "enabled"; then
+        if grep -xq "enabled" < <(mdutil -s "${volume}"); then
             sudo mdutil -i off -d "${volume}"
             sudo killall DesktopServicesHelper
             sudo killall mds

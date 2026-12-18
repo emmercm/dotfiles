@@ -3,6 +3,7 @@ __mise() {
     if command -v mise &> /dev/null; then
         mise() {
             unset -f mise
+            # shellcheck disable=SC1090
             source <(mise completion "$(basename "${SHELL}")")
             mise "$@"
         }
