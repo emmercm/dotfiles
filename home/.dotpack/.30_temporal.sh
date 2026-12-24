@@ -20,7 +20,9 @@ __temporal_completions() {
             source <(tctl completion "$(basename "${SHELL}")")
             tctl "$@"
         }
+    fi
 
+    if command -v temporal &> /dev/null; then
         temporal() {
             unset -f temporal
             # shellcheck disable=SC1090

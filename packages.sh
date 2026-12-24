@@ -42,11 +42,18 @@ if [[ "${OSTYPE:-}" == "darwin"* ]]; then
         sudo xcodebuild -license status || sudo xcodebuild -license accept || true
     fi
 
+    # Trust the taps of already-installed third-party ("user/repo/name") packages before `brew upgrade` loads them
+    for package in $(brew list --full-name); do
+        if [[ "${package}" == */*/* ]]; then
+            brew trust --quiet --tap "${package%/*}"
+        fi
+    done
+
     brew update
     brew upgrade --yes
 
     # Install Homebrew formulas
-    command -v agent-deck > /dev/null || (brew trust asheshgoplani/tap && brew install --yes asheshgoplani/tap/agent-deck)
+    command -v agent-deck > /dev/null || (brew trust --tap asheshgoplani/tap && brew install --yes asheshgoplani/tap/agent-deck)
     if bash -c '(( BASH_VERSINFO[0] < 4 ))'; then
         # Overwrite the very old bash that ships with macOS
         brew install --yes bash
@@ -111,13 +118,15 @@ if [[ "${OSTYPE:-}" == "darwin"* ]]; then
         #echo "whatsapp"
         echo "wine-stable"
     ); do
+        if [[ "${cask}" == */*/* ]]; then
+            brew trust --quiet --tap "${cask%/*}"
+        fi
         printf "Checking for cask '${cask}' ... "
         missing_apps=$(brew info --json=v2 --cask "${cask}" \
-            | jq --raw-output ".casks[] | select(.token==\"${cask}\") | .artifacts[] | .app // empty | .[]" \
+            | jq --raw-output ".casks[] | select(.full_token==\"${cask}\") | .artifacts[] | .app // empty | .[]" \
             | xargs -I {} sh -c 'test ! -d "/Applications/$1" && echo "$1"' _ {} || true)
         if [[ -n "${missing_apps}" ]]; then
             echo -e "\033[33mmissing, installing ...\033[0m"
-            brew trust "${cask%/*}"
             brew install --yes --cask "${cask}"
         else
             echo -e "\033[92mfound\033[0m"

@@ -44,10 +44,8 @@ fi
 
 # https://docs.brew.sh/Shell-Completion
 if type brew &>/dev/null; then
-    if [[ "$(basename "${SHELL}")" == "zsh" ]]; then
-        autoload -Uz compinit
-        compinit
-    elif [[ "$(basename "${SHELL}")" == "bash" ]]; then
+    # zsh: compinit is handled by antidote plugins (use-omz, ez-compinit)
+    if [[ "$(basename "${SHELL}")" == "bash" ]]; then
         HOMEBREW_PREFIX="$(brew --prefix)"
         if [[ -r "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh" ]]; then
             source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"
