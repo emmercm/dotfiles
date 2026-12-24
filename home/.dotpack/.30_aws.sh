@@ -5,7 +5,7 @@ __aws_completions() {
         aws() {
             unset -f aws
             # https://docs.aws.amazon.com/cli/v1/userguide/cli-configure-completion.html#cli-command-completion-linux
-            complete -C '/usr/local/bin/aws_completer' aws
+            complete -C "$(command -v aws_completer)" aws
             aws "$@"
         }
     fi
@@ -22,9 +22,9 @@ __aws_lazy_install() {
         }
     fi
 
-    if ! command -v awslocal &> /dev/null && command -v brew &> /dev/null; then
+    if ! command -v awslocal &> /dev/null && command -v pipx &> /dev/null; then
         awslocal() {
-            pip3 install awscli-local
+            pipx install awscli-local
             unset -f awslocal
             awslocal "$@"
         }

@@ -4,26 +4,6 @@ export BUILDKIT_PROGRESS=plain
 export PROGRESS_NO_TRUNC=1
 
 
-__docker_lazy_install() {
-    if ! command -v dive &> /dev/null && command -v brew &> /dev/null; then
-        dive() {
-            brew install --yes dive
-            unset -f dive
-            dive "$@"
-        }
-    fi
-
-    if ! command -v skopeo &> /dev/null && command -v brew &> /dev/null; then
-        skopeo() {
-            brew install --yes skopeo
-            unset -f skopeo
-            skopeo "$@"
-        }
-    fi
-}
-__docker_lazy_install
-
-
 __docker_funcs() {
     # Auto/lazy-start Docker if it's not running
     if command -v docker &> /dev/null; then
@@ -131,6 +111,27 @@ __docker_funcs() {
     alias dtop="dstats"
 }
 __docker_funcs
+
+
+__docker_lazy_install() {
+    if ! command -v dive &> /dev/null && command -v brew &> /dev/null; then
+        # `function name` syntax, because `name()` would expand the `dive` alias from __docker_funcs
+        function dive {
+            brew install --yes dive
+            unset -f dive
+            dive "$@"
+        }
+    fi
+
+    if ! command -v skopeo &> /dev/null && command -v brew &> /dev/null; then
+        skopeo() {
+            brew install --yes skopeo
+            unset -f skopeo
+            skopeo "$@"
+        }
+    fi
+}
+__docker_lazy_install
 
 
 __docker_containers() {

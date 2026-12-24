@@ -62,7 +62,7 @@ __agent_deck_auto_update() {
         agent-deck() {
             __claude_update
 
-            # Auto-update Claude once a day
+            # Auto-update once a day
             if [[ "${1:-}" != "update" ]] && throttle "AGENT_DECK_AUTO_UPDATE_SECS" 86400; then
                 yes | command agent-deck update
             fi
@@ -73,6 +73,32 @@ __agent_deck_auto_update() {
     fi
 }
 __agent_deck_auto_update
+
+
+__herdr() {
+    if command -v herdr &> /dev/null; then
+        herdr() {
+            __claude_update
+
+            # Auto-update once a day
+            if [[ "${1:-}" != "update" ]] && throttle "HERDR_AUTO_UPDATE_SECS" 86400; then
+                yes | command herdr update
+            fi
+
+            command herdr "$@"
+            return $?
+        }
+    fi
+
+    if ! command -v herdr &> /dev/null; then
+        herdr() {
+            curl -fsSL https://releases.herdr.dev/app/install.sh | sh
+            unset -f herdr
+            herdr "$@"
+        }
+    fi
+}
+__herdr
 
 
 if ! command -v githuman &> /dev/null; then

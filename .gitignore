@@ -6,6 +6,7 @@ id_rsa*
 
 home/.config/*
 !home/.config/ccstatusline
+!home/.config/mise
 !home/.config/powerline
 
 home/.agent-deck/*

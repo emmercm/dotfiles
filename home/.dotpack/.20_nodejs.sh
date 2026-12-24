@@ -4,7 +4,14 @@ __nodejs_version_managers() {
     # nvm
     NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
     export NVM_DIR
-    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+    if [[ -s "${NVM_DIR}/nvm.sh" ]]; then
+        nvm() {
+            unset -f nvm
+            # shellcheck disable=SC1091
+            source "${NVM_DIR}/nvm.sh"
+            nvm "$@"
+        }
+    fi
 
     # Volta
     if [[ -d "$HOME/.volta" ]]; then
@@ -32,8 +39,8 @@ __nodejs_bun() {
         export PATH="$BUN_INSTALL/bin:$PATH"
     fi
 
-    # Lazy-load shell completions
-    if [[ -d "$HOME/.bun/_bun" ]]; then
+    # Lazy-load shell completions (zsh only)
+    if [[ -f "$HOME/.bun/_bun" && "$(basename "${SHELL}")" == "zsh" ]]; then
         bun() {
             unset -f bun
             source "$HOME/.bun/_bun"
